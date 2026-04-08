@@ -146,6 +146,38 @@ export const translations = {
         bailJumpers: "Bail Jumpers",
         totalValueProperty: "Total Value of Property",
         select: "Select...",
+
+        // Table 18-22 — New Evening Report Tables
+        "other-govt-deposition": "18. Deposition of Other Govt Officials",
+        "private-deposition": "19. Deposition of Private Individuals",
+        "surrendered-accused": "20. List of Accused who Surrendered",
+        "adverse-orders": "21. Adverse Orders against Police Officials",
+        "dismissed-applications": "22. Applications Dismissed by Court",
+
+        // Column slugs
+        "no_summoned": "No. Summoned",
+        "informed_phone": "Informed by Phone",
+        "examined_vc": "Examined via VC",
+        "surrender_status": "Status",
+        "case_details": "Case Details",
+        "adverse_category": "Category",
+        "dismissed_category": "Category",
+
+        // Enum values — surrendered-accused
+        "Granted Bail": "Granted Bail",
+        "Police Custody": "Police Custody",
+
+        // Enum values — adverse-orders
+        "Arrest Violation": "Arrest Violation",
+        "Illegal Detention": "Illegal Detention",
+        "Non Compliance": "Non Compliance",
+        "Misbehaviour": "Misbehaviour",
+        "Failure to Submit Report": "Failure to Submit Report",
+
+        // Enum values — dismissed-applications
+        "Bail Cancellation": "Bail Cancellation",
+        "Case Property Disposal": "Case Property Disposal",
+        "Remand from Judicial Custody": "Remand from Judicial Custody",
     },
     hi: {
         // Navigation Labels
@@ -295,6 +327,38 @@ export const translations = {
         "Cancellation": "अखराज",
         "Untraced": "अदमपता",
         select: "चुनें...",
+
+        // Table 18-22 — New Evening Report Tables
+        "other-govt-deposition": "18. अन्य सरकारी अधिकारियों की गवाही",
+        "private-deposition": "19. निजी व्यक्तियों की गवाही",
+        "surrendered-accused": "20. आत्मसमर्पण करने वाले अभियुक्तों की सूची",
+        "adverse-orders": "21. पुलिस अधिकारियों के विरुद्ध प्रतिकूल आदेश",
+        "dismissed-applications": "22. न्यायालय द्वारा खारिज किए गए आवेदन",
+
+        // Column slugs
+        "no_summoned": "समन किए गए",
+        "informed_phone": "फोन पर सूचित",
+        "examined_vc": "वीसी के माध्यम से परीक्षित",
+        "surrender_status": "स्थिति",
+        "case_details": "मामले का विवरण",
+        "adverse_category": "श्रेणी",
+        "dismissed_category": "श्रेणी",
+
+        // Enum values — surrendered-accused
+        "Granted Bail": "जमानत मिली",
+        "Police Custody": "पुलिस हिरासत",
+
+        // Enum values — adverse-orders
+        "Arrest Violation": "गिरफ्तारी उल्लंघन",
+        "Illegal Detention": "अवैध हिरासत",
+        "Non Compliance": "अनुपालन न करना",
+        "Misbehaviour": "दुर्व्यवहार",
+        "Failure to Submit Report": "रिपोर्ट प्रस्तुत न करना",
+
+        // Enum values — dismissed-applications
+        "Bail Cancellation": "जमानत रद्दीकरण",
+        "Case Property Disposal": "केस संपत्ति निपटान",
+        "Remand from Judicial Custody": "न्यायिक हिरासत से रिमांड",
 
         // Table Names (Keyed by slug)
         "trials-disposed": "1. आज निपटाए गए मुकदमों की सूची",

@@ -320,5 +320,117 @@ export const getTableColumns = (tableSlug) => {
             return [
                 { header: 'Total Entries', renderCell: (entries, openModal) => <ClickableNum num={entries.length} entries={entries} onClick={openModal} /> }
             ];
+        case 'other-govt-deposition':
+        case 'private-deposition':
+            return [
+                { header: 'No. Summoned', renderCell: (entries, openModal) => {
+                    const sum = entries.reduce((acc, e) => acc + parseVal(e.values?.no_summoned), 0);
+                    return <ClickableNum num={sum} entries={entries} onClick={openModal} />;
+                }},
+                { header: 'Informed by Phone', renderCell: (entries, openModal) => {
+                    const sum = entries.reduce((acc, e) => acc + parseVal(e.values?.informed_phone), 0);
+                    return <ClickableNum num={sum} entries={entries} onClick={openModal} />;
+                }},
+                { header: 'Appeared Physically', renderCell: (entries, openModal) => {
+                    const sum = entries.reduce((acc, e) => acc + parseVal(e.values?.appeared_physically), 0);
+                    return <ClickableNum num={sum} entries={entries} onClick={openModal} />;
+                }},
+                { header: 'Not Appeared', renderCell: (entries) => {
+                    const summoned = entries.reduce((acc, e) => acc + parseVal(e.values?.no_summoned), 0);
+                    const appeared = entries.reduce((acc, e) => acc + parseVal(e.values?.appeared_physically), 0);
+                    const val = summoned - appeared;
+                    return <span>{val < 0 ? 0 : val}</span>;
+                }},
+                { header: 'Examined Physically', renderCell: (entries, openModal) => {
+                    const sum = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_physically), 0);
+                    return <ClickableNum num={sum} entries={entries} onClick={openModal} />;
+                }},
+                { header: 'Examined via VC', renderCell: (entries, openModal) => {
+                    const sum = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_vc), 0);
+                    return <ClickableNum num={sum} entries={entries} onClick={openModal} />;
+                }},
+                { header: 'Total Examined (Physical + VC)', renderCell: (entries) => {
+                    const examPhys = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_physically), 0);
+                    const examVC = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_vc), 0);
+                    return <span>{examPhys + examVC}</span>;
+                }},
+                { header: 'Not Examined (Appeared but not Examined)', renderCell: (entries) => {
+                    const appeared = entries.reduce((acc, e) => acc + parseVal(e.values?.appeared_physically), 0);
+                    const examPhys = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_physically), 0);
+                    const examVC = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_vc), 0);
+                    const val = appeared - (examPhys + examVC);
+                    return <span>{val < 0 ? 0 : val}</span>;
+                }},
+                { header: '% Examined (of Summoned)', renderCell: (entries) => {
+                    const summoned = entries.reduce((acc, e) => acc + parseVal(e.values?.no_summoned), 0);
+                    const examPhys = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_physically), 0);
+                    const examVC = entries.reduce((acc, e) => acc + parseVal(e.values?.examined_vc), 0);
+                    if (summoned === 0) return <span>0%</span>;
+                    return <span>{(((examPhys + examVC) / summoned) * 100).toFixed(1)}%</span>;
+                }}
+            ];
+        case 'surrendered-accused':
+            return [
+                { header: 'Total Surrendered', renderCell: (entries, openModal) =>
+                    <ClickableNum num={entries.length} entries={entries} onClick={openModal} /> },
+                { header: 'Granted Bail', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'surrender_status', /granted bail/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Judicial Custody', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'surrender_status', /judicial custody/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Police Custody', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'surrender_status', /police custody/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }}
+            ];
+        case 'adverse-orders':
+            return [
+                { header: 'Total Cases', renderCell: (entries, openModal) =>
+                    <ClickableNum num={entries.length} entries={entries} onClick={openModal} /> },
+                { header: 'Arrest Violation', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /arrest violation/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Illegal Detention', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /illegal detention/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Non Compliance', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /non compliance/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Misbehaviour', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /misbehaviour/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Failure to Submit Report', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /failure to submit report/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Other', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'adverse_category', /^other$/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }}
+            ];
+        case 'dismissed-applications':
+            return [
+                { header: 'Total Dismissed', renderCell: (entries, openModal) =>
+                    <ClickableNum num={entries.length} entries={entries} onClick={openModal} /> },
+                { header: 'Bail Cancellation', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'dismissed_category', /bail cancellation/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Case Property Disposal', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'dismissed_category', /case property disposal/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }},
+                { header: 'Remand from Judicial Custody', renderCell: (entries, openModal) => {
+                    const subset = filterByRegex(entries, 'dismissed_category', /remand from judicial custody/i);
+                    return <ClickableNum num={subset.length} entries={subset} onClick={openModal} />;
+                }}
+            ];
     }
 };

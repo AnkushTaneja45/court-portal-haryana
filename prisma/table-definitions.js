@@ -953,5 +953,225 @@ module.exports = [
                 "sortOrder": 5
             }
         ]
+    },
+    {
+        "name": "18. Deposition of Other Govt Officials",
+        "slug": "other-govt-deposition",
+        "description": "Deposition of Other Govt Officials — aggregate counts per court per day",
+        "singleRow": true,
+        "sortOrder": 18,
+        "columns": [
+            {
+                "name": "No. Summoned",
+                "slug": "no_summoned",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 0
+            },
+            {
+                "name": "Informed by Phone",
+                "slug": "informed_phone",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 1
+            },
+            {
+                "name": "Appeared Physically",
+                "slug": "appeared_physically",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 2
+            },
+            {
+                "name": "Examined Physically",
+                "slug": "examined_physically",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 3
+            },
+            {
+                "name": "Examined via VC",
+                "slug": "examined_vc",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 4
+            }
+        ]
+    },
+    {
+        "name": "19. Deposition of Private Individuals",
+        "slug": "private-deposition",
+        "description": "Deposition of Private Individuals — aggregate counts per court per day",
+        "singleRow": true,
+        "sortOrder": 19,
+        "columns": [
+            {
+                "name": "No. Summoned",
+                "slug": "no_summoned",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 0
+            },
+            {
+                "name": "Informed by Phone",
+                "slug": "informed_phone",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 1
+            },
+            {
+                "name": "Appeared Physically",
+                "slug": "appeared_physically",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 2
+            },
+            {
+                "name": "Examined Physically",
+                "slug": "examined_physically",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 3
+            },
+            {
+                "name": "Examined via VC",
+                "slug": "examined_vc",
+                "dataType": "number",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 4
+            }
+        ]
+    },
+    {
+        "name": "20. List of Accused who Surrendered",
+        "slug": "surrendered-accused",
+        "description": "List of Accused who Surrendered in court today",
+        "singleRow": false,
+        "sortOrder": 20,
+        "columns": [
+            {
+                "name": "Name of Accused",
+                "slug": "accused_name",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 0
+            },
+            {
+                "name": "FIR Number",
+                "slug": "fir_no",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 1
+            },
+            {
+                "name": "Police Station",
+                "slug": "police_station",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 2
+            },
+            {
+                "name": "Status",
+                "slug": "surrender_status",
+                "dataType": "enum",
+                "enumOptions": [
+                    "Granted Bail",
+                    "Judicial Custody",
+                    "Police Custody"
+                ],
+                "isRequired": true,
+                "sortOrder": 3
+            }
+        ]
+    },
+    {
+        "name": "21. Adverse Orders against Police Officials",
+        "slug": "adverse-orders",
+        "description": "Adverse Orders passed against Police Officials",
+        "singleRow": false,
+        "sortOrder": 21,
+        "columns": [
+            {
+                "name": "Case Details",
+                "slug": "case_details",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 0
+            },
+            {
+                "name": "Police Station",
+                "slug": "police_station",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 1
+            },
+            {
+                "name": "Category",
+                "slug": "adverse_category",
+                "dataType": "enum",
+                "enumOptions": [
+                    "Arrest Violation",
+                    "Illegal Detention",
+                    "Non Compliance",
+                    "Misbehaviour",
+                    "Failure to Submit Report",
+                    "Other"
+                ],
+                "isRequired": true,
+                "sortOrder": 2
+            }
+        ]
+    },
+    {
+        "name": "22. Applications Dismissed by Court",
+        "slug": "dismissed-applications",
+        "description": "Applications filed by Police dismissed by Court",
+        "singleRow": false,
+        "sortOrder": 22,
+        "columns": [
+            {
+                "name": "Case Details",
+                "slug": "case_details",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 0
+            },
+            {
+                "name": "Police Station",
+                "slug": "police_station",
+                "dataType": "text",
+                "enumOptions": null,
+                "isRequired": true,
+                "sortOrder": 1
+            },
+            {
+                "name": "Category",
+                "slug": "dismissed_category",
+                "dataType": "enum",
+                "enumOptions": [
+                    "Bail Cancellation",
+                    "Case Property Disposal",
+                    "Remand from Judicial Custody"
+                ],
+                "isRequired": true,
+                "sortOrder": 2
+            }
+        ]
     }
 ];
